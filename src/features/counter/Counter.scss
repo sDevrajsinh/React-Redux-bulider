@@ -1,0 +1,207 @@
+// Counter.scss - Counter component specific styles
+
+.counter-container {
+  .counter-header {
+    .counter-title {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 1.875rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+
+      .title-icon {
+        color: #3b82f6;
+        margin-right: 0.75rem;
+      }
+    }
+  }
+
+  .counter-display {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .counter-value {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #1f2937;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+      &.animate {
+        transform: scale(1.1);
+        color: #3b82f6;
+      }
+    }
+
+    .counter-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 500;
+
+      .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        
+        &.idle {
+          background: #10b981;
+        }
+        
+        &.loading {
+          background: #f59e0b;
+          animation: pulse 1.5s infinite;
+        }
+        
+        &.error {
+          background: #ef4444;
+        }
+      }
+    }
+  }
+
+  .counter-controls {
+    .control-group {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+
+      &.primary-controls {
+        .btn {
+          min-width: 4rem;
+          font-weight: 600;
+          
+          &.increment-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            
+            &:hover {
+              background: linear-gradient(135deg, #059669, #047857);
+              box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            }
+          }
+          
+          &.decrement-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            
+            &:hover {
+              background: linear-gradient(135deg, #dc2626, #b91c1c);
+              box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+            }
+          }
+        }
+      }
+
+      &.amount-controls {
+        align-items: center;
+
+        .amount-input {
+          width: 5rem;
+          padding: 0.5rem;
+          text-align: center;
+          border: 2px solid #e5e7eb;
+          border-radius: 0.5rem;
+          font-weight: 600;
+          transition: all 0.2s ease;
+
+          &:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+          }
+        }
+
+        .add-btn, .async-btn {
+          min-width: 5rem;
+          
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+          }
+        }
+
+        .async-btn {
+          .loading-icon {
+            animation: spin 1s linear infinite;
+          }
+        }
+      }
+    }
+
+    .reset-control {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+
+      .reset-btn {
+        background: linear-gradient(135deg, #6b7280, #4b5563);
+        min-width: 6rem;
+        
+        &:hover {
+          background: linear-gradient(135deg, #4b5563, #374151);
+          box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4);
+        }
+      }
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .counter-container {
+    .counter-display {
+      .counter-value {
+        font-size: 3rem;
+      }
+    }
+
+    .counter-controls {
+      .control-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+
+        &.amount-controls {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .counter-container {
+    .counter-header {
+      .counter-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .counter-display {
+      .counter-value {
+        font-size: 2.5rem;
+      }
+    }
+
+    .counter-controls {
+      .control-group {
+        &.amount-controls {
+          .amount-input {
+            width: 4rem;
+          }
+          
+          .btn {
+            min-width: 4rem;
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+}

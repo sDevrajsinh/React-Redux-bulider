@@ -1,0 +1,283 @@
+// App.scss - Main application styles
+@import './components';
+
+// Variables
+$primary-color: #3b82f6;
+$secondary-color: #6366f1;
+$success-color: #10b981;
+$danger-color: #ef4444;
+$warning-color: #f59e0b;
+$dark-color: #1f2937;
+$light-color: #f8fafc;
+
+// Mixins
+@mixin gradient-bg($color1, $color2) {
+  background: linear-gradient(135deg, $color1 0%, $color2 100%);
+}
+
+@mixin card-shadow {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@mixin hover-lift {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  @include gradient-bg(#f0f9ff, #faf5ff);
+  min-height: 100vh;
+  color: $dark-color;
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Navigation styles
+.navbar {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  .navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    .brand-icon {
+      width: 2rem;
+      height: 2rem;
+      margin-right: 0.5rem;
+      color: $primary-color;
+    }
+  }
+
+  .navbar-nav {
+    display: flex;
+    gap: 0.25rem;
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      color: #6b7280;
+
+      .nav-icon {
+        width: 1rem;
+        height: 1rem;
+        margin-right: 0.5rem;
+      }
+
+      &:hover {
+        color: $dark-color;
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      &.active {
+        @include gradient-bg($primary-color, $secondary-color);
+        color: white;
+        @include card-shadow;
+      }
+    }
+  }
+}
+
+// Main content
+.main-content {
+  flex: 1;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+// Card components
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  @include card-shadow;
+  @include hover-lift;
+  overflow: hidden;
+
+  &.card-large {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  &.card-medium {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &.card-small {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.card-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.02);
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+
+    .title-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-right: 0.75rem;
+    }
+  }
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+// Footer
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 0.5rem;
+  }
+
+  .navbar-nav {
+    .nav-link {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.875rem;
+
+      .nav-icon {
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+    }
+  }
+
+  .main-content {
+    padding: 1rem 0.5rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1rem;
+
+    .brand-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .navbar-nav {
+    gap: 0;
+
+    .nav-link {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+
+      span {
+        display: none;
+      }
+    }
+  }
+}
